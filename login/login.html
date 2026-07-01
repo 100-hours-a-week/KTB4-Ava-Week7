@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in</title>
+  <link rel="stylesheet" href="./login.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header page-header--brand-only">
+      <h1 class="brand">아무 말 대잔치</h1>
+    </header>
+
+    <main class="center-screen">
+      <section class="login-card" aria-label="로그인 페이지">
+        <h1 class="form-title">로그인</h1>
+
+        <form class="login-form" action="posts.html" method="get" novalidate onsubmit="return false">
+          <label class="field-group">
+            <span>이메일</span>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="이메일을 입력하세요"
+              required
+              aria-describedby="email-error"
+            />
+            <span id="email-error" class="field-error"></span>
+          </label>
+
+          <label class="field-group">
+            <span>비밀번호</span>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              placeholder="비밀번호를 입력하세요"
+              required
+              aria-describedby="password-error"
+            />
+            <span id="password-error" class="field-error"></span>
+          </label>
+
+          <button class="submit-btn" id="login" type="button" disabled>로그인</button>
+
+          <p class="signup-link">
+            <a href="../register/register.html">회원가입</a>
+          </p>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="./login.js" type="module"></script>
+</body>
+</html>

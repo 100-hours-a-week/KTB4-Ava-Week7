@@ -1,0 +1,63 @@
+@import "../common.css";
+
+.center-screen {
+  display: flex;
+  justify-content: center;
+  padding-top: 246px;
+}
+
+.login-card {
+  width: var(--content-narrow);
+}
+
+.login-card .form-title {
+  margin-bottom: 44px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.field-group {
+  display: block;
+  width: var(--field-width);
+  margin-bottom: 10px;
+}
+
+.field-group > span:first-child {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-form .submit-btn {
+  width: var(--field-width);
+  margin-top: 2px;
+}
+
+.signup-link {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+}
+
+.signup-link a {
+  color: var(--text);
+}
+
+@media (max-width: 520px) {
+  .center-screen {
+    padding-top: 120px;
+  }
+
+  .login-card,
+  .field-group,
+  .login-form .submit-btn {
+    width: 100%;
+  }
+}

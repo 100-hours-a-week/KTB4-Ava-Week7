@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Detail</title>
+    <link rel="stylesheet" href="./post-detail.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header
+        class="page-header page-header--with-back page-header--with-profile"
+      >
+        <a href="./posts.html" class="back-button" aria-label="뒤로가기"></a>
+        <h1 class="brand">아무 말 대잔치</h1>
+        <div class="profile-menu-container">
+          <button
+            class="profile-btn"
+            type="button"
+            aria-label="프로필 메뉴"
+            aria-haspopup="menu"
+          >
+            <img
+              src="../../assets/images/defaultProfileImage.png"
+              alt=""
+              class="header-avatar"
+              id="header-avatar"
+            />
+          </button>
+          <nav class="profile-menu" aria-label="프로필 메뉴">
+            <a href="../user/profile.html" class="menu-item">회원정보수정</a>
+            <a href="../user/password.html" class="menu-item">비밀번호수정</a>
+            <a href="../login/login.html" class="menu-item" id="logout"
+              >로그아웃</a
+            >
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-content detail-page">
+        <article class="post-detail" id="post-container">
+          <header class="detail-header">
+            <h2 class="post-title" id="post-title"></h2>
+            <div class="post-meta-row">
+              <div class="author-row">
+                <span class="avatar-dot"></span>
+                <strong class="author-nickname" id="author-nickname"></strong>
+                <time class="post-date" id="datetime" datetime=""></time>
+              </div>
+              <div class="post-actions">
+                <button class="small-outline-btn" id="report" type="button">
+                  신고
+                </button>
+                <a href="" class="small-outline-btn" id="edit">수정</a>
+                <button class="small-outline-btn" id="delete" type="button">
+                  삭제
+                </button>
+              </div>
+            </div>
+            <div class="post-image" aria-label="게시글 이미지">
+              <img src="" id="post-image" />
+            </div>
+            <div class="post-body">
+              <p id="post-content"></p>
+              <p id="post-edited" hidden>수정됨</p>
+            </div>
+
+            <div class="post-stats" aria-label="게시글 통계">
+              <button class="stat-box stat-button" id="post-like" type="button">
+                <strong id="like-count"></strong>
+                <span>좋아요수</span>
+              </button>
+              <div class="stat-box">
+                <strong id="view-count"></strong>
+                <span>조회수</span>
+              </div>
+              <div class="stat-box">
+                <strong id="comment-count"></strong>
+                <span>댓글</span>
+              </div>
+            </div>
+          </header>
+        </article>
+        <section class="comments-section" aria-label="댓글">
+          <div class="comment-input-group">
+            <textarea
+              class="comment-input"
+              id="comment-input"
+              placeholder="댓글을 남겨주세요!"
+              maxlength="500"
+            ></textarea>
+            <button class="comment-submit-btn" id="comment" disabled>
+              댓글 등록
+            </button>
+          </div>
+
+          <div class="comments-list" id="comments-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div
+      class="modal report-modal"
+      id="report-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="report-modal-title"
+      style="display: none"
+    >
+      <div class="modal-overlay"></div>
+      <div class="modal-content report-modal-content">
+        <p class="modal-text" id="report-modal-title">
+          게시글을 신고하시겠습니까?
+        </p>
+        <p class="modal-desc">신고 사유를 선택해주세요.</p>
+
+        <fieldset class="report-reason-field">
+          <legend class="visually-hidden">신고 사유</legend>
+          <label class="report-reason-option">
+            <input type="radio" name="post-report-reason" value="SPAM" />
+            <span>SPAM</span>
+          </label>
+          <label class="report-reason-option">
+            <input
+              type="radio"
+              name="post-report-reason"
+              value="DUPLICATE_CONTENT"
+            />
+            <span>DUPLICATE_CONTENT</span>
+          </label>
+          <label class="report-reason-option">
+            <input type="radio" name="post-report-reason" value="ABUSE" />
+            <span>ABUSE</span>
+          </label>
+          <label class="report-reason-option">
+            <input
+              type="radio"
+              name="post-report-reason"
+              value="SEXUAL_CONTENT"
+            />
+            <span>SEXUAL_CONTENT</span>
+          </label>
+          <label class="report-reason-option">
+            <input
+              type="radio"
+              name="post-report-reason"
+              value="VIOLENT_CONTENT"
+            />
+            <span>VIOLENT_CONTENT</span>
+          </label>
+          <label class="report-reason-option">
+            <input
+              type="radio"
+              name="post-report-reason"
+              value="ILLEGAL_CONTENT"
+            />
+            <span>ILLEGAL_CONTENT</span>
+          </label>
+          <label class="report-reason-option">
+            <input
+              type="radio"
+              name="post-report-reason"
+              value="PERSONAL_INFO_EXPOSURE"
+            />
+            <span>PERSONAL_INFO_EXPOSURE</span>
+          </label>
+          <label class="report-reason-option">
+            <input
+              type="radio"
+              name="post-report-reason"
+              value="COPYRIGHT_INFRINGEMENT"
+            />
+            <span>COPYRIGHT_INFRINGEMENT</span>
+          </label>
+          <label class="report-reason-option">
+            <input type="radio" name="post-report-reason" value="OFF_TOPIC" />
+            <span>OFF_TOPIC</span>
+          </label>
+          <label class="report-reason-option">
+            <input type="radio" name="post-report-reason" value="OTHER" />
+            <span>OTHER</span>
+          </label>
+        </fieldset>
+
+        <div class="modal-buttons" id="report-modal-button">
+          <button class="modal-btn cancel" type="button" id="report-cancel">
+            취소
+          </button>
+          <button class="modal-btn confirm" type="button" id="report-confirm">
+            신고
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal delete-modal"
+      id="post-delete-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-modal-title"
+      style="display: none"
+    >
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <p class="modal-text" id="delete-modal-title">
+          게시글을 삭제하시겠습니까?
+        </p>
+        <p class="modal-desc">삭제한 내용은 복구할 수 없습니다.</p>
+        <div class="modal-buttons" id="post-delete-modal-buttons">
+          <button class="modal-btn cancel" type="button" id="cancel">
+            취소
+          </button>
+          <button class="modal-btn confirm" type="button" id="confirm">
+            확인
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="comment-delete-modal" style="display: none">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <p class="modal-text">댓글을 삭제하시겠습니까?</p>
+        <p class="modal-desc">삭제한 내용은 복구할 수 없습니다.</p>
+        <div class="modal-buttons">
+          <button class="modal-btn cancel" id="cancel">취소</button>
+          <button class="modal-btn confirm" id="confirm">확인</button>
+        </div>
+      </div>
+    </div>
+    <script src="../logout.js" type="module"></script>
+    <script src="./post-detail.js" type="module"></script>
+  </body>
+</html>
