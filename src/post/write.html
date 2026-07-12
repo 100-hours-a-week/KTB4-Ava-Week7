@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Make Post</title>
+    <title>우리 동네 모임 | 게시글 작성</title>
     <link rel="stylesheet" href="./write.css" />
   </head>
   <body>
@@ -12,7 +12,32 @@
         class="page-header page-header--with-back page-header--with-profile"
       >
         <a href="./posts.html" class="back-button" aria-label="뒤로가기"></a>
-        <h1 class="brand">아무 말 대잔치</h1>
+        <h1 class="brand">우리 동네 모임</h1>
+        <details class="notification-menu-container">
+          <summary class="notification-btn" aria-label="공지 알림 2개">
+            <span class="notification-bell" aria-hidden="true"></span>
+            <span class="notification-count">2</span>
+          </summary>
+          <div class="notification-menu" aria-label="공지 알림 목록">
+            <p class="notification-menu-title">공지 알림</p>
+            <div class="notification-list">
+              <a class="notification-item" href="./meetup-apply.html">
+                <span class="notice-badge">공지</span>
+                <span class="notification-copy">
+                  <strong>한강 러닝 번개 모집</strong>
+                  <span class="notification-time">방금 도착</span>
+                </span>
+              </a>
+              <a class="notification-item" href="./meetup-apply.html">
+                <span class="notice-badge">공지</span>
+                <span class="notification-copy">
+                  <strong>주말 보드게임 번개 사전 공지</strong>
+                  <span class="notification-time">어제 도착</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </details>
         <div class="profile-menu-container">
           <button
             class="profile-btn"
@@ -72,6 +97,46 @@
               ></textarea>
               <span class="field-error is-visible" id="field-error"></span>
             </div>
+
+            <fieldset class="form-group notice-write-panel">
+              <legend class="form-label">번개 모임 공지 설정</legend>
+              <label class="notice-toggle-option">
+                <input type="checkbox" name="isLightningNotice" />
+                <span>공지 게시글로 등록하고 목록 상단에 고정</span>
+              </label>
+              <div class="notice-write-grid">
+                <label>
+                  <span>모집 시작</span>
+                  <input type="datetime-local" name="recruitmentStartAt" />
+                </label>
+                <label>
+                  <span>모집 종료</span>
+                  <input type="datetime-local" name="recruitmentEndAt" />
+                </label>
+                <label>
+                  <span>최대 모집 인원</span>
+                  <input
+                    type="number"
+                    name="capacity"
+                    min="1"
+                    placeholder="예: 20"
+                  />
+                </label>
+                <label>
+                  <span>모임 상태</span>
+                  <select name="meetupStatus">
+                    <option value="open">모집중</option>
+                    <option value="ready">모집 전</option>
+                    <option value="closed">모집 종료</option>
+                    <option value="cancelled">취소</option>
+                  </select>
+                </label>
+              </div>
+              <label class="notice-toggle-option">
+                <input type="checkbox" name="sendNoticeNotification" />
+                <span>알림 기능을 켠 전체 회원에게 공지 알림 발송</span>
+              </label>
+            </fieldset>
 
             <div class="form-group image-group">
               <label for="post-image" class="form-label">이미지</label>

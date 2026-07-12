@@ -43,15 +43,10 @@ const redirectToLogin = () => {
 
 // 토큰 리프레시
 const refreshAccessToken = async () => {
-  const accessToken = getStoredAccessToken();
-  const headers = {
-    Authorization: accessToken ? `Bearer ${accessToken}` : "",
-  };
   const response = await fetch(
     new URL(URI.TOKEN_REFRESH, BASE_URL).toString(),
     {
       method: "POST",
-      headers,
       credentials: "include",
     },
   );

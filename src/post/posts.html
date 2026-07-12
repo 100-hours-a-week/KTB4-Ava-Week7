@@ -3,13 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Posts</title>
+    <title>우리 동네 모임 | 게시글</title>
     <link rel="stylesheet" href="./posts.css" />
   </head>
   <body>
     <div class="page-shell">
       <header class="page-header page-header--with-profile">
-        <h1 class="brand">아무 말 대잔치</h1>
+        <h1 class="brand">우리 동네 모임</h1>
+        <details class="notification-menu-container">
+          <summary class="notification-btn" aria-label="공지 알림 2개">
+            <span class="notification-bell" aria-hidden="true"></span>
+            <span class="notification-count">2</span>
+          </summary>
+          <div class="notification-menu" aria-label="공지 알림 목록">
+            <p class="notification-menu-title">공지 알림</p>
+            <div class="notification-list">
+              <a class="notification-item" href="./meetup-apply.html">
+                <span class="notice-badge">공지</span>
+                <span class="notification-copy">
+                  <strong>한강 러닝 번개 모집</strong>
+                  <span class="notification-time">방금 도착</span>
+                </span>
+              </a>
+              <a class="notification-item" href="./meetup-apply.html">
+                <span class="notice-badge">공지</span>
+                <span class="notification-copy">
+                  <strong>주말 보드게임 번개 사전 공지</strong>
+                  <span class="notification-time">어제 도착</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </details>
         <div class="profile-menu-container">
           <button
             class="profile-btn"
@@ -35,14 +60,61 @@
       </header>
 
       <main class="page-content posts-page">
-        <section class="welcome-section">
-          <p class="welcome-text">안녕하세요,</p>
-          <p class="welcome-desc">
-            아무 말 대잔치 <strong>게시판</strong> 입니다.
-          </p>
+        <section class="posts-action-row" aria-label="게시글 작성">
           <a class="content-write-btn" id="write" href="./write.html"
             >게시글 작성</a
           >
+        </section>
+
+        <section class="pinned-notice-section" aria-label="상단 고정 공지">
+          <a
+            class="post-card notice-card"
+            href="./meetup-apply.html"
+          >
+            <h3 class="post-title notice-title">
+              <span class="notice-badge">공지</span>
+              <span class="notice-title-text">오늘 저녁 한강 러닝 번개 모집</span>
+            </h3>
+            <div class="post-summary">
+              <span>좋아요 0</span>
+              <span>댓글 0</span>
+              <span>조회수 12</span>
+              <time datetime="2026-07-12T17:30:00">2026-07-12 17:30</time>
+            </div>
+            <div class="post-author">
+              <span class="avatar-dot">
+                <img
+                  src="../../assets/images/defaultProfileImage.png"
+                  alt=""
+                  class="avatar-image"
+                />
+              </span>
+              <strong>관리자</strong>
+            </div>
+          </a>
+
+          <article class="post-card notice-card">
+            <h3 class="post-title notice-title">
+              <span class="notice-badge">공지</span>
+              <span class="notice-title-text">주말 보드게임 번개 사전 공지</span>
+            </h3>
+            <div class="post-summary">
+              <span>좋아요 0</span>
+              <span>댓글 0</span>
+              <span>조회수 8</span>
+              <time datetime="2026-07-11T20:00:00">2026-07-11 20:00</time>
+            </div>
+            <div class="post-author">
+              <span class="avatar-dot">
+                <img
+                  src="../../assets/images/defaultProfileImage.png"
+                  alt=""
+                  class="avatar-image"
+                />
+              </span>
+              <strong>운영팀</strong>
+            </div>
+          </article>
         </section>
 
         <section

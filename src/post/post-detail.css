@@ -1,31 +1,49 @@
 @import "../common.css";
 
 .detail-page {
-  padding-top: 26px;
-  padding-bottom: 48px;
+  padding-top: 36px;
+  padding-bottom: 64px;
 }
 
 .post-detail {
   width: 100%;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .detail-header {
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--muted);
+  padding-bottom: 0;
+}
+
+.detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.detail-title-row .notice-badge {
+  flex: 0 0 auto;
+  margin-top: 3px;
 }
 
 .detail-header #post-title.post-title {
   display: block;
+  flex: 1;
   width: 100%;
   height: auto;
-  margin: 0 0 14px;
+  min-width: 0;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--text);
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 26px;
+  font-weight: 800;
   line-height: 1.2;
   outline: none;
   overflow-wrap: anywhere;
@@ -43,11 +61,12 @@
   align-items: center;
   min-width: 0;
   gap: 12px;
-  color: var(--text);
+  color: var(--text-soft);
   font-size: 12px;
 }
 
 .author-nickname {
+  color: var(--text);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -71,7 +90,9 @@
   height: 306px;
   margin: 24px auto 0;
   overflow: hidden;
-  background: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
 }
 
 .post-image img {
@@ -84,10 +105,10 @@
 .post-body {
   width: 544px;
   max-width: 100%;
-  margin: 26px auto 0;
+  margin: 24px auto 0;
   color: var(--text);
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.65;
 }
 
 .post-body p {
@@ -96,18 +117,214 @@
 
 #post-edited {
   margin-top: 8px;
-  color: #8a8a8a;
+  color: var(--text-soft);
   font-size: 11px;
   font-weight: 400;
   line-height: 1.3;
   text-align: right;
 }
 
+.meetup-apply-section {
+  width: 544px;
+  max-width: 100%;
+  margin: 26px auto 0;
+  padding: 20px;
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 247, 237, 0.72), rgba(255, 255, 255, 0.96)),
+    var(--surface);
+}
+
+.meetup-section-head,
+.meetup-history-head,
+.meetup-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meetup-eyebrow,
+.meetup-section-head h3,
+.meetup-history-head h3,
+.meetup-history-card p {
+  margin: 0;
+}
+
+.meetup-eyebrow {
+  color: var(--notice-strong);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.meetup-section-head h3,
+.meetup-history-head h3 {
+  margin-top: 3px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.meetup-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.meetup-summary-grid div {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.meetup-summary-grid dt,
+.meetup-summary-grid dd {
+  margin: 0;
+}
+
+.meetup-summary-grid dt {
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.meetup-summary-grid dd {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.meetup-rule-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.meetup-rule-list span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(7, 190, 184, 0.18);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meetup-apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.meetup-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.meetup-apply-form label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.meetup-apply-form input,
+.meetup-apply-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+
+.meetup-apply-form input {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.meetup-apply-form textarea {
+  min-height: 82px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.meetup-checkbox {
+  flex: 1;
+  flex-direction: row !important;
+  align-items: center;
+  color: var(--text-soft) !important;
+  font-weight: 700 !important;
+}
+
+.meetup-checkbox input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  accent-color: var(--accent);
+}
+
+.meetup-submit-btn {
+  width: 124px;
+  flex: 0 0 auto;
+}
+
+.meetup-history {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.meetup-history-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.meetup-history-card strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.meetup-history-card p {
+  margin-top: 3px;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
 .post-stats {
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin: 24px 0 44px;
+  margin: 26px 0 4px;
 }
 
 .stat-box {
@@ -117,9 +334,14 @@
   justify-content: center;
   width: 116px;
   height: 77px;
-  border-radius: 16px;
-  background: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
   color: var(--text);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
 }
 
 .stat-box strong {
@@ -140,8 +362,16 @@
   cursor: pointer;
 }
 
+.stat-button:hover,
+.stat-button:focus-visible {
+  border-color: rgba(7, 190, 184, 0.42);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
 .comments-section {
   width: 100%;
+  margin-top: 16px;
 }
 
 .comment-input-group {
@@ -150,9 +380,10 @@
   height: 168px;
   margin-bottom: 26px;
   overflow: hidden;
-  border-radius: 4px;
-  background: var(--white);
-  box-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .comment-input {
@@ -161,8 +392,8 @@
   height: 121px;
   padding: 24px;
   border: 0;
-  border-bottom: 1px solid var(--muted);
-  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
   color: var(--text);
   font-size: 14px;
   appearance: none;
@@ -173,11 +404,10 @@
 
 .comment-submit-btn {
   position: absolute;
-  right: 4px;
-  bottom: 4px;
+  right: 8px;
+  bottom: 8px;
   width: 138px;
-  height: 39px;
-  border-radius: 16px;
+  min-height: 36px;
 }
 
 .comments-list {
@@ -191,9 +421,14 @@
   display: flex;
   gap: 16px;
   width: 100%;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
 }
 
 .comment-item--reply {
+  margin-top: 10px;
   padding-left: 28px;
 }
 
@@ -211,11 +446,12 @@
 
 .comment-author,
 .comment-date {
-  color: var(--text);
+  color: var(--text-soft);
   font-size: 12px;
 }
 
 .comment-author {
+  color: var(--text);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -243,6 +479,7 @@
   margin: 6px 0 0;
   color: var(--text);
   font-size: 14px;
+  line-height: 1.6;
 }
 
 .comment-replies {
@@ -257,8 +494,9 @@
   height: 112px;
   margin-top: 12px;
   overflow: hidden;
-  border-radius: 4px;
-  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
 }
 
 .reply-input {
@@ -267,8 +505,8 @@
   height: 76px;
   padding: 14px;
   border: 0;
-  border-bottom: 1px solid var(--muted);
-  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
   color: var(--text);
   font-size: 13px;
   resize: none;
@@ -277,20 +515,28 @@
 
 .reply-submit-btn {
   position: absolute;
-  right: 4px;
-  bottom: 4px;
+  right: 8px;
+  bottom: 8px;
   width: 96px;
-  height: 28px;
+  height: 30px;
   border: 0;
-  border-radius: 12px;
-  background: var(--purple-strong);
+  border-radius: 8px;
+  background: var(--accent);
   color: var(--white);
   font-size: 12px;
   font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.reply-submit-btn:hover:not(:disabled) {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
 }
 
 .reply-submit-btn:disabled {
-  background: var(--purple);
+  background: var(--disabled);
   cursor: not-allowed;
 }
 
@@ -327,19 +573,22 @@
   gap: 10px;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--white);
+  background: var(--surface);
   color: var(--text);
   font-size: 13px;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .report-reason-option input {
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--purple-strong);
+  accent-color: var(--accent);
 }
 
 .report-reason-option span {
@@ -348,15 +597,45 @@
 }
 
 .report-reason-option:has(input:checked) {
-  border-color: var(--purple-strong);
-  background: #f5f2ff;
+  border-color: rgba(7, 190, 184, 0.52);
+  background: var(--accent-soft);
 }
 
 @media (max-width: 680px) {
+  .detail-page {
+    padding-top: 24px;
+  }
+
+  .post-detail {
+    padding: 22px 16px;
+  }
+
   .post-meta-row,
   .comment-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .detail-title-row,
+  .meetup-section-head,
+  .meetup-history-head,
+  .meetup-form-footer,
+  .meetup-history-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .meetup-apply-section {
+    padding: 16px;
+  }
+
+  .meetup-summary-grid,
+  .meetup-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meetup-submit-btn {
+    width: 100%;
   }
 
   .post-image {

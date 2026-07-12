@@ -163,7 +163,7 @@ export const deleteUser = async (reason) => {
   }
 };
 
-// 게시글 목록 TODO: 페이지네이션 적용 필요
+// 게시글 목록
 export const getPosts = async (cursorId) => {
   const uri = cursorId
     ? URI.POSTS + "?" + new URLSearchParams({ cursorId })

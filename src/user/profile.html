@@ -3,13 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edit Profile</title>
+    <title>우리 동네 모임 | 회원정보 수정</title>
     <link rel="stylesheet" href="./profile.css" />
   </head>
   <body>
     <div class="page-shell">
       <header class="page-header page-header--with-profile">
-        <h1 class="brand">아무 말 대잔치</h1>
+        <h1 class="brand">우리 동네 모임</h1>
+        <details class="notification-menu-container">
+          <summary class="notification-btn" aria-label="공지 알림 2개">
+            <span class="notification-bell" aria-hidden="true"></span>
+            <span class="notification-count">2</span>
+          </summary>
+          <div class="notification-menu" aria-label="공지 알림 목록">
+            <p class="notification-menu-title">공지 알림</p>
+            <div class="notification-list">
+              <a class="notification-item" href="../post/meetup-apply.html">
+                <span class="notice-badge">공지</span>
+                <span class="notification-copy">
+                  <strong>한강 러닝 번개 모집</strong>
+                  <span class="notification-time">방금 도착</span>
+                </span>
+              </a>
+              <a class="notification-item" href="../post/meetup-apply.html">
+                <span class="notice-badge">공지</span>
+                <span class="notification-copy">
+                  <strong>주말 보드게임 번개 사전 공지</strong>
+                  <span class="notification-time">어제 도착</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </details>
         <div class="profile-menu-container">
           <button
             class="profile-btn"
