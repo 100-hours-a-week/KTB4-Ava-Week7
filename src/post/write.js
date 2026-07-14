@@ -10,6 +10,8 @@ const writeButton = document.getElementById("write");
 const titleInput = document.getElementById("post-title");
 const contentInput = document.getElementById("post-content");
 const fileInput = document.getElementById("post-image");
+const fileName = document.getElementById("file-name");
+const currentImage = document.getElementById("current-image");
 const fieldError = document.getElementById("field-error");
 const temporary = { id: null };
 
@@ -25,13 +27,44 @@ const removeErrorMessage = () => {
   else setErrorMessage(returnMessage.POST_TITLE_CONTENT_REQUIRED);
 };
 
+const updateWriteButtonState = () => {
+  writeButton.disabled =
+    titleInput.value.trim() === "" || contentInput.value.trim() === "";
+};
+
+const validateWriteForm = () => {
+  removeErrorMessage();
+  updateWriteButtonState();
+};
+
+const getFileNameFromUrl = (url) => {
+  if (!url) return "";
+
+  const pathname = new URL(url, window.location.origin).pathname;
+  return decodeURIComponent(pathname.split("/").pop());
+};
+
+const getTemporaryPostImageUrl = (post) => {
+  return post?.postImageUrl || post?.imageUrl || null;
+};
+
 const getTemporaryPostInfo = async () => {
   const data = await getTemporaryPost();
   if (data !== null) {
+    const postImageUrl = getTemporaryPostImageUrl(data);
+
     temporary.id = data?.id;
     titleInput.value = data.title;
     contentInput.value = data.content;
-    removeErrorMessage();
+    fileName.textContent =
+      getFileNameFromUrl(postImageUrl) || "선택된 이미지 없음";
+
+    if (postImageUrl) {
+      currentImage.src = postImageUrl;
+      currentImage.hidden = false;
+    }
+
+    validateWriteForm();
   }
 };
 
@@ -70,11 +103,17 @@ const upsertTemporaryPost = () => {
 const timer = setInterval(upsertTemporaryPost, 30000);
 
 const handleWriteButton = async () => {
+  validateWriteForm();
+
+  if (writeButton.disabled) {
+    return;
+  }
+
   const title = titleInput.value;
   const content = contentInput.value;
   const file = fileInput.files[0] || null;
 
-  if (title.length === 0 && content.length === 0) {
+  if (title.trim().length === 0 || content.trim().length === 0) {
     return alert(returnMessage.POST_TITLE_CONTENT_REQUIRED);
   }
   const data = await postPost(title, content, file, temporary.id);
@@ -85,11 +124,24 @@ const handleWriteButton = async () => {
   }
 };
 
+const handleFileInputChange = () => {
+  const file = fileInput.files[0] || null;
+  fileName.textContent = file ? file.name : "선택된 이미지 없음";
+
+  if (file) {
+    currentImage.src = URL.createObjectURL(file);
+    currentImage.hidden = false;
+  }
+
+  upsertTemporaryPost();
+};
+
 document.addEventListener("DOMContentLoaded", () => {
+  validateWriteForm();
   getTemporaryPostInfo();
 });
 
 writeButton.addEventListener("click", handleWriteButton);
-titleInput.addEventListener("input", removeErrorMessage);
-contentInput.addEventListener("input", removeErrorMessage);
-fileInput.addEventListener("change", upsertTemporaryPost);
+titleInput.addEventListener("input", validateWriteForm);
+contentInput.addEventListener("input", validateWriteForm);
+fileInput.addEventListener("change", handleFileInputChange);

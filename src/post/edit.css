@@ -1,68 +1,191 @@
-@import "./write.css";
+@import "./post-detail.css";
 
-.edit-page #title {
-  height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  font-size: 15px;
+.edit-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: none;
 }
 
-.edit-page #content {
+.edit-page {
+  display: flex;
+  min-height: calc(100vh - 88px);
+  flex-direction: column;
+}
+
+.edit-detail .detail-header {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.edit-title-input,
+.edit-content-input {
   width: 100%;
-  height: 276px;
-  padding: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
-  font-size: 14px;
-  resize: none;
+  font: inherit;
   outline: none;
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    background-color 160ms ease;
-}
-
-.edit-page #file {
-  width: 100%;
-  height: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--text-soft);
-  font-size: 13px;
-}
-
-.edit-page #file::file-selector-button {
-  height: 34px;
-  margin-right: 12px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 800;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
     border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.edit-title-input:hover,
+.edit-content-input:hover {
+  border-color: var(--line);
+  background: var(--surface-soft);
+}
+
+.edit-title-input:focus,
+.edit-content-input:focus {
+  border-color: rgba(7, 190, 184, 0.52);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px rgba(7, 190, 184, 0.12);
+}
+
+.edit-page .detail-title-row {
+  margin: -2px -11px 9px;
+}
+
+.edit-title-input {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 36px;
+}
+
+.edit-mode-label {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.edit-image-field {
+  position: relative;
+  flex-direction: column;
+  gap: 12px;
+  width: auto;
+  height: auto;
+  min-height: 158px;
+  margin: 24px -11px 0;
+  padding: 14px;
+  overflow: visible;
+}
+
+.post-image .edit-current-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.post-image .edit-current-image[hidden] {
+  display: none;
+}
+
+.edit-image-picker {
+  display: flex;
+  width: fit-content;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px;
+  border: 1px dashed rgba(7, 190, 184, 0.36);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
     color 150ms ease;
 }
 
-.edit-page #file::file-selector-button:hover {
-  border-color: rgba(7, 190, 184, 0.42);
-  background: var(--accent-soft);
+.edit-image-picker:hover,
+.edit-image-picker:focus-within {
+  border-color: rgba(7, 190, 184, 0.62);
+  background: var(--surface);
   color: var(--accent-strong);
 }
 
+.edit-image-picker-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
 .selected-file-name {
-  display: block;
-  margin-top: 8px;
   color: var(--text-soft);
   font-size: 12px;
-  line-height: 1.3;
-  word-break: break-all;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.image-file-name {
+  width: 100%;
+  text-align: center;
+}
+
+.edit-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.edit-body-field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 260px;
+  margin: 30px -11px 0;
+}
+
+.edit-content-input {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  padding: 10px;
+  border-color: var(--line);
+  background: var(--surface);
+  font-size: 17px;
+  line-height: 1.95;
+  resize: none;
+}
+
+.edit-page .field-error {
+  width: 100%;
+  flex: 0 0 auto;
+  display: block;
+  margin: 8px 10px 0;
+  color: var(--helper);
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .edit-page {
+    min-height: calc(100vh - 72px);
+  }
+
+  .edit-title-input {
+    font-size: 24px;
+  }
+
+  .post-image .edit-current-image {
+    height: 42vw;
+  }
 }

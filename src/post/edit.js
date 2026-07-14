@@ -8,8 +8,14 @@ const titleInput = document.getElementById("title");
 const contentInput = document.getElementById("content");
 const fileInput = document.getElementById("file");
 const fileName = document.getElementById("file-name");
+const currentImage = document.getElementById("current-image");
+const authorAvatar = document.getElementById("author-avatar");
+const authorNickname = document.getElementById("author-nickname");
+const datetime = document.getElementById("datetime");
 const editButton = document.getElementById("edit");
 const fieldError = document.getElementById("field-error");
+
+const defaultProfileImageUrl = "../../assets/images/defaultProfileImage.png";
 
 // help text 적용
 const setErrorMessage = (message) => {
@@ -30,13 +36,39 @@ const getFileNameFromUrl = (url) => {
   return decodeURIComponent(pathname.split("/").pop());
 };
 
+const getFormattedDate = (dateString) => {
+  const createdAt = dateString.split("T");
+  return createdAt[0] + " " + createdAt[1].slice(0, 8);
+};
+
+const getAuthorProfileImageUrl = (post) => {
+  return post.userImageUrl || post.profileImageUrl || defaultProfileImageUrl;
+};
+
+const getPostImageUrl = (post) => {
+  return post.postImageUrl || post.imageUrl || null;
+};
+
 const fetchPostDetail = async () => {
   const data = await getPostDetail(postId);
 
   if (data !== null) {
+    const postImageUrl = getPostImageUrl(data);
+
     titleInput.value = data.title;
     contentInput.value = data.content;
-    fileName.textContent = getFileNameFromUrl(data.imageUrl);
+    authorAvatar.src = getAuthorProfileImageUrl(data);
+    authorNickname.textContent = data.nickname || "";
+    datetime.setAttribute("datetime", data.createdAt);
+    datetime.textContent = getFormattedDate(data.createdAt);
+    fileName.textContent =
+      getFileNameFromUrl(postImageUrl) || "선택된 이미지 없음";
+
+    if (postImageUrl) {
+      currentImage.src = postImageUrl;
+      currentImage.hidden = false;
+    }
+
     removeErrorMessage();
   }
 };
@@ -60,7 +92,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files[0] || null;
-  fileName.textContent = file ? file.name : "";
+  fileName.textContent = file ? file.name : "선택된 이미지 없음";
+
+  if (file) {
+    currentImage.src = URL.createObjectURL(file);
+    currentImage.hidden = false;
+  }
 });
 
 titleInput.addEventListener("input", removeErrorMessage);

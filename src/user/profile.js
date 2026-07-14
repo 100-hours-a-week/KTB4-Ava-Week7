@@ -8,6 +8,7 @@ const fileInput = document.getElementById("profile-image");
 const emailLabel = document.getElementById("email");
 const oldNicknameLabel = document.getElementById("old-nickname");
 const nicknameInput = document.getElementById("nickname");
+const nicknameError = document.getElementById("nickname-error");
 const editButton = document.getElementById("edit-button");
 const deleteAccountButton = document.getElementById("delete-account-button");
 const deleteModal = document.getElementById("delete-modal");
@@ -17,6 +18,8 @@ const toast = document.getElementById("toast");
 
 document.addEventListener("DOMContentLoaded", () => {
   fetchUserInfo();
+  validateNicknameInput();
+  updateEditButtonState();
 });
 
 const fetchUserInfo = async () => {
@@ -35,7 +38,44 @@ const setErrorMessage = (errorElement, message) => {
   errorElement.classList.toggle("is-visible", message !== "");
 };
 
+const nicknameValidation = (nickname) => {
+  if (nickname === "") return returnMessage.SUCCESS;
+  if (nickname.length > 10) return returnMessage.NICKNAME_LENGTH_INVALID;
+  if (/\s/.test(nickname)) return returnMessage.NICKNAME_NOT_ALLOW_SPACE;
+  return returnMessage.SUCCESS;
+};
+
+const validateNicknameInput = () => {
+  setErrorMessage(nicknameError, nicknameValidation(nicknameInput.value));
+};
+
+const updateEditButtonState = () => {
+  const hasNicknameValue = nicknameInput.value.trim() !== "";
+  const hasSelectedFile = fileInput.files.length > 0;
+  const hasNicknameError = nicknameError.textContent.trim() !== "";
+
+  editButton.disabled =
+    hasNicknameError || (!hasNicknameValue && !hasSelectedFile);
+};
+
+const handleFileInputChange = () => {
+  const file = fileInput.files[0] || null;
+
+  if (file) {
+    filePreview.src = URL.createObjectURL(file);
+  }
+
+  updateEditButtonState();
+};
+
 const handleClickEditButton = async (event) => {
+  validateNicknameInput();
+  updateEditButtonState();
+
+  if (editButton.disabled) {
+    return;
+  }
+
   const nickname = nicknameInput.value;
   const file = fileInput.files[0] || null;
 
@@ -58,6 +98,11 @@ const handleClickDeleteAccountButton = async () => {
 };
 
 editButton.addEventListener("click", handleClickEditButton);
+nicknameInput.addEventListener("input", () => {
+  validateNicknameInput();
+  updateEditButtonState();
+});
+fileInput.addEventListener("change", handleFileInputChange);
 deleteAccountButton.addEventListener("click", () => {
   deleteModal.style.display = "flex";
 });

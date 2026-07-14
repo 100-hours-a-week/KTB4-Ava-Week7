@@ -8,33 +8,15 @@
   </head>
   <body>
     <div class="page-shell">
-      <header class="page-header page-header--with-profile">
+      <header
+        class="page-header page-header--with-back page-header--with-profile"
+      >
+        <a
+          href="../post/posts.html"
+          class="back-button"
+          aria-label="뒤로가기"
+        ></a>
         <h1 class="brand">우리 동네 모임</h1>
-        <details class="notification-menu-container">
-          <summary class="notification-btn" aria-label="공지 알림 2개">
-            <span class="notification-bell" aria-hidden="true"></span>
-            <span class="notification-count">2</span>
-          </summary>
-          <div class="notification-menu" aria-label="공지 알림 목록">
-            <p class="notification-menu-title">공지 알림</p>
-            <div class="notification-list">
-              <a class="notification-item" href="../post/meetup-apply.html">
-                <span class="notice-badge">공지</span>
-                <span class="notification-copy">
-                  <strong>한강 러닝 번개 모집</strong>
-                  <span class="notification-time">방금 도착</span>
-                </span>
-              </a>
-              <a class="notification-item" href="../post/meetup-apply.html">
-                <span class="notice-badge">공지</span>
-                <span class="notification-copy">
-                  <strong>주말 보드게임 번개 사전 공지</strong>
-                  <span class="notification-time">어제 도착</span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </details>
         <div class="profile-menu-container">
           <button
             class="profile-btn"
@@ -71,9 +53,7 @@
             onsubmit="return false;"
           >
             <div class="profile-image-group">
-              <span class="profile-label"
-                >프로필 사진<span class="required">*</span></span
-              >
+              <span class="profile-label">프로필 사진</span>
               <label for="profile-image" class="profile-image-label">
                 <span class="profile-image-container">
                   <img
@@ -108,12 +88,11 @@
                 value=""
                 placeholder="변경할 닉네임을 입력해주세요"
                 maxlength="10"
-                required
               />
               <span id="nickname-error" class="field-error is-visible"></span>
             </div>
 
-            <button type="button" class="submit-btn" id="edit-button">
+            <button type="button" class="submit-btn" id="edit-button" disabled>
               수정하기
             </button>
             <button

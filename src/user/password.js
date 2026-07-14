@@ -10,6 +10,11 @@ const passwordConfirmError = document.getElementById("password-confirm-error");
 const editButton = document.getElementById("edit");
 const toast = document.getElementById("toast");
 
+const setErrorMessage = (errorElement, message) => {
+  errorElement.textContent = message;
+  errorElement.classList.toggle("is-visible", message !== "");
+};
+
 // 비밀번호 검증
 const passwordValidation = (password) => {
   // 8~20자리
@@ -23,19 +28,68 @@ const passwordValidation = (password) => {
   else return returnMessage.SUCCESS;
 };
 
-// 비밀번호 수정 버튼 클릭 핸들러
-const handleClickEditButton = async () => {
-  const oldPassword = oldPasswordInput.value;
-  const newPassword = newPasswordInput.value;
-  const passwordConfirm = passwordConfirmInput.value;
-
-  if (newPassword !== passwordConfirm) {
-    newPasswordError.textContent = returnMessage.PASSWORD_CONFIRM_NOT_MATCHED;
-    passwordConfirmError.textContent =
-      returnMessage.PASSWORD_CONFIRM_NOT_SAME_AS_PASSWORD;
+const validateOldPasswordInput = () => {
+  if (!oldPasswordInput.value) {
+    setErrorMessage(oldPasswordError, returnMessage.OLD_PASSWORD_REQUIRED);
+    return;
   }
 
-  newPasswordError.textContent = passwordValidation(newPassword);
+  setErrorMessage(oldPasswordError, returnMessage.SUCCESS);
+};
+
+const validateNewPasswordInput = () => {
+  if (!newPasswordInput.value) {
+    setErrorMessage(newPasswordError, returnMessage.NEW_PASSWORD_REQUIRED);
+    return;
+  }
+
+  setErrorMessage(newPasswordError, passwordValidation(newPasswordInput.value));
+};
+
+const validatePasswordConfirmInput = () => {
+  if (!passwordConfirmInput.value) {
+    setErrorMessage(
+      passwordConfirmError,
+      returnMessage.PASSWORD_CONFIRM_REQUIRED,
+    );
+    return;
+  }
+
+  if (newPasswordInput.value !== passwordConfirmInput.value) {
+    setErrorMessage(
+      passwordConfirmError,
+      returnMessage.PASSWORD_CONFIRM_NOT_SAME_AS_PASSWORD,
+    );
+    return;
+  }
+
+  setErrorMessage(passwordConfirmError, returnMessage.SUCCESS);
+};
+
+const validatePasswordForm = () => {
+  validateOldPasswordInput();
+  validateNewPasswordInput();
+  validatePasswordConfirmInput();
+};
+
+const updateEditButtonState = () => {
+  editButton.disabled =
+    oldPasswordError.textContent.trim() !== "" ||
+    newPasswordError.textContent.trim() !== "" ||
+    passwordConfirmError.textContent.trim() !== "";
+};
+
+// 비밀번호 수정 버튼 클릭 핸들러
+const handleClickEditButton = async () => {
+  validatePasswordForm();
+  updateEditButtonState();
+
+  if (editButton.disabled) {
+    return;
+  }
+
+  const oldPassword = oldPasswordInput.value;
+  const newPassword = newPasswordInput.value;
 
   const isChangeSuccess = await patchPassword(oldPassword, newPassword);
   if (isChangeSuccess) {
@@ -51,28 +105,24 @@ const handleClickEditButton = async () => {
 
 // 값이 없거나 비어있을 때 help text 추가
 document.addEventListener("DOMContentLoaded", () => {
-  if (!oldPasswordInput.value)
-    oldPasswordError.textContent = returnMessage.OLD_PASSWORD_REQUIRED;
-  if (!newPasswordInput.value)
-    newPasswordError.textContent = returnMessage.NEW_PASSWORD_REQUIRED;
-  if (!passwordConfirmInput.value)
-    passwordConfirmError.textContent = returnMessage.PASSWORD_CONFIRM_REQUIRED;
+  validatePasswordForm();
+  updateEditButtonState();
 });
 
 oldPasswordInput.addEventListener("input", () => {
-  if (oldPasswordInput.value) oldPasswordError.textContent = "";
-  else oldPasswordError.textContent = returnMessage.OLD_PASSWORD_REQUIRED;
+  validateOldPasswordInput();
+  updateEditButtonState();
 });
 
 newPasswordInput.addEventListener("input", () => {
-  if (newPasswordInput.value) newPasswordError.textContent = "";
-  else newPasswordError.textContent = returnMessage.NEW_PASSWORD_REQUIRED;
+  validateNewPasswordInput();
+  validatePasswordConfirmInput();
+  updateEditButtonState();
 });
 
 passwordConfirmInput.addEventListener("input", () => {
-  if (passwordConfirmInput.value) passwordConfirmError.textContent = "";
-  else
-    passwordConfirmError.textContent = returnMessage.PASSWORD_CONFIRM_REQUIRED;
+  validatePasswordConfirmInput();
+  updateEditButtonState();
 });
 
 editButton.addEventListener("click", handleClickEditButton);

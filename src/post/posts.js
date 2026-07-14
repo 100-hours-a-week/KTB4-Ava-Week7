@@ -1,18 +1,14 @@
 import { getPosts } from "../API.js";
+import { countFormatter } from "../utils/countFormatter.js";
 
 const defaultProfileImageUrl = "../../assets/images/defaultProfileImage.png";
 
 const postsList = document.getElementById("posts-list");
 const fetchState = { isFetching: false, hasNext: true, cursorId: null };
 
-const getAuthorProfileImageUrl = (post) => {
-  return (
-    post.profileImageUrl || post.authorProfileImageUrl || post.avatarUrl || null
-  );
-};
 
 const createAuthorAvatar = (post) => {
-  const profileImageUrl = getAuthorProfileImageUrl(post);
+  const profileImageUrl = post.userImageUrl;
 
   if (!profileImageUrl) {
     return `<span class="avatar-dot">
@@ -25,6 +21,16 @@ const createAuthorAvatar = (post) => {
       <img src="${profileImageUrl}" alt="" class="avatar-image" />
     </span>
   `;
+};
+
+const createCommentCountBadge = (commentCount) => {
+  const count = Number(commentCount);
+
+  if (!Number.isFinite(count) || count <= 0) {
+    return "";
+  }
+
+  return `<span class="comment-count-badge">[${countFormatter(count)}]</span>`;
 };
 
 const fetchPostsData = async () => {
@@ -42,16 +48,18 @@ const fetchPostsData = async () => {
       newCard.href = `./post-detail.html?postId=${post.id}`;
       newCard.className = "post-card";
       newCard.innerHTML = `
-          <h2 class="post-title">${post.title}</h2>
-          <div class="post-summary">
-            <span>좋아요 ${post.likeCount}</span>
-            <span>댓글 ${post.commentCount}</span>
-            <span>조회수 ${post.viewCount}</span>
-            <time datetime="${post.createdAt}">${dateTime}</time>
+          <div class="post-title-row">
+            <h2 class="post-title">${post.title}</h2>
+            ${createCommentCountBadge(post.commentCount)}
           </div>
-          <div class="post-author">
-            ${createAuthorAvatar(post)}
-            <strong>${post.nickname}</strong>
+          <div class="post-list-meta">
+            <span class="post-author-inline">
+              ${createAuthorAvatar(post)}
+              <strong>${post.nickname}</strong>
+            </span>
+            <time datetime="${post.createdAt}">${dateTime}</time>
+            <span>조회 ${countFormatter(post.viewCount)}</span>
+            <span>좋아요 ${countFormatter(post.likeCount)}</span>
           </div>
         `;
 

@@ -13,31 +13,6 @@
       >
         <a href="./posts.html" class="back-button" aria-label="뒤로가기"></a>
         <h1 class="brand">우리 동네 모임</h1>
-        <details class="notification-menu-container">
-          <summary class="notification-btn" aria-label="공지 알림 2개">
-            <span class="notification-bell" aria-hidden="true"></span>
-            <span class="notification-count">2</span>
-          </summary>
-          <div class="notification-menu" aria-label="공지 알림 목록">
-            <p class="notification-menu-title">공지 알림</p>
-            <div class="notification-list">
-              <a class="notification-item" href="./meetup-apply.html">
-                <span class="notice-badge">공지</span>
-                <span class="notification-copy">
-                  <strong>한강 러닝 번개 모집</strong>
-                  <span class="notification-time">방금 도착</span>
-                </span>
-              </a>
-              <a class="notification-item" href="./meetup-apply.html">
-                <span class="notice-badge">공지</span>
-                <span class="notification-copy">
-                  <strong>주말 보드게임 번개 사전 공지</strong>
-                  <span class="notification-time">어제 도착</span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </details>
         <div class="profile-menu-container">
           <button
             class="profile-btn"
@@ -66,25 +41,39 @@
         <article class="post-detail" id="post-container">
           <header class="detail-header">
             <div class="detail-title-row">
-              <span class="notice-badge">공지</span>
               <h2 class="post-title" id="post-title"></h2>
             </div>
             <div class="post-meta-row">
               <div class="author-row">
-                <span class="avatar-dot"></span>
-                <strong class="author-nickname" id="author-nickname"></strong>
-                <time class="post-date" id="datetime" datetime=""></time>
+                <span class="avatar-dot">
+                  <img
+                    src=""
+                    alt=""
+                    class="avatar-image"
+                    id="author-avatar"
+                  />
+                </span>
+                <div class="author-meta">
+                  <div class="author-name-line">
+                    <strong class="author-nickname" id="author-nickname"></strong>
+                  </div>
+                  <div class="post-sub-meta">
+                    <time class="post-date" id="datetime" datetime=""></time>
+                    <span>조회 <strong id="view-count"></strong></span>
+                  </div>
+                </div>
               </div>
               <div class="post-actions">
-                <button class="small-outline-btn" id="report" type="button">
-                  신고
-                </button>
-                <a href="" class="small-outline-btn" id="edit">수정</a>
-                <button class="small-outline-btn" id="delete" type="button">
+                <span class="top-comment-count">
+                  댓글 <strong id="comment-count-top"></strong>
+                </span>
+                <a href="" class="link-action-btn" id="edit">수정</a>
+                <button class="link-action-btn" id="delete" type="button">
                   삭제
                 </button>
               </div>
             </div>
+            <hr class="detail-divider" />
             <div class="post-image" aria-label="게시글 이미지">
               <img src="" id="post-image" />
             </div>
@@ -93,116 +82,35 @@
               <p id="post-edited" hidden>수정됨</p>
             </div>
 
-            <section class="meetup-apply-section" aria-label="번개 모임 신청">
-              <div class="meetup-section-head">
-                <div>
-                  <p class="meetup-eyebrow">선착순 참여 신청</p>
-                  <h3>모집 현황</h3>
-                </div>
-                <span class="notice-status">모집중</span>
+            <div class="post-reaction-bar" aria-label="게시글 반응과 액션">
+              <div class="reaction-left">
+                <button
+                  class="reaction-button like-button"
+                  id="post-like"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  <span class="heart-icon" aria-hidden="true"></span>
+                  <span>좋아요</span>
+                  <strong id="like-count"></strong>
+                </button>
+                <a class="reaction-button comment-jump" href="#comments-list">
+                  <span class="comment-icon" aria-hidden="true"></span>
+                  <span>댓글</span>
+                  <strong id="comment-count"></strong>
+                </a>
               </div>
-
-              <dl class="meetup-summary-grid">
-                <div>
-                  <dt>모집 기간</dt>
-                  <dd>07.12 18:00 - 07.12 20:00</dd>
-                </div>
-                <div>
-                  <dt>최대 모집 인원</dt>
-                  <dd>20명</dd>
-                </div>
-                <div>
-                  <dt>확정 참여자</dt>
-                  <dd>18명</dd>
-                </div>
-                <div>
-                  <dt>신청 가능 인원</dt>
-                  <dd>2명</dd>
-                </div>
-              </dl>
-
-              <div class="meetup-rule-list" aria-label="신청 제한 조건">
-                <span>신청 순서대로 확정</span>
-                <span>중복 신청 제한</span>
-                <span>모집 전/종료 후/취소 시 신청 불가</span>
-              </div>
-
-              <form
-                class="meetup-apply-form"
-                action="#"
-                method="post"
-                aria-label="참여 신청 폼"
-              >
-                <div class="meetup-form-grid">
-                  <label>
-                    <span>이름</span>
-                    <input
-                      type="text"
-                      name="meetupApplicantName"
-                      placeholder="이름을 입력해주세요."
-                    />
-                  </label>
-                  <label>
-                    <span>연락처</span>
-                    <input
-                      type="tel"
-                      name="meetupApplicantContact"
-                      placeholder="연락 가능한 번호"
-                    />
-                  </label>
-                </div>
-                <label class="meetup-note-field">
-                  <span>신청 메모</span>
-                  <textarea
-                    name="meetupApplicantMemo"
-                    placeholder="운영자에게 전달할 내용을 입력해주세요."
-                  ></textarea>
-                </label>
-                <div class="meetup-form-footer">
-                  <label class="meetup-checkbox">
-                    <input type="checkbox" name="meetupNoticeConsent" />
-                    <span>신청 결과와 공지 알림을 확인했습니다.</span>
-                  </label>
-                  <button class="submit-btn meetup-submit-btn" type="button">
-                    신청 제출
-                  </button>
-                </div>
-              </form>
-
-              <section class="meetup-history" aria-label="내 신청 내역">
-                <div class="meetup-history-head">
-                  <h3>내 신청 내역</h3>
-                  <span class="notice-status">신청 완료</span>
-                </div>
-                <div class="meetup-history-card">
-                  <div>
-                    <strong>2026-07-12 18:03 신청</strong>
-                    <p>취소하면 모집 가능 인원이 다시 증가합니다.</p>
-                  </div>
-                  <button class="small-outline-btn" type="button">
-                    신청 취소
-                  </button>
-                </div>
-              </section>
-            </section>
-
-            <div class="post-stats" aria-label="게시글 통계">
-              <button class="stat-box stat-button" id="post-like" type="button">
-                <strong id="like-count"></strong>
-                <span>좋아요수</span>
-              </button>
-              <div class="stat-box">
-                <strong id="view-count"></strong>
-                <span>조회수</span>
-              </div>
-              <div class="stat-box">
-                <strong id="comment-count"></strong>
-                <span>댓글</span>
+              <div class="reaction-right">
+                <button class="text-action-btn" id="report" type="button">
+                  신고
+                </button>
               </div>
             </div>
           </header>
         </article>
         <section class="comments-section" aria-label="댓글">
+          <div class="comments-list" id="comments-list"></div>
+
           <div class="comment-input-group">
             <textarea
               class="comment-input"
@@ -214,8 +122,6 @@
               댓글 등록
             </button>
           </div>
-
-          <div class="comments-list" id="comments-list"></div>
         </section>
       </main>
     </div>

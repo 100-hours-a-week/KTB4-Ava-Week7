@@ -108,8 +108,13 @@ export const patchUserInfo = async (nickname, file) => {
   try {
     const requestBody = new FormData();
 
-    requestBody.append("nickname", nickname);
-    requestBody.append("file", file);
+    if (nickname.trim() !== "") {
+      requestBody.append("nickname", nickname);
+    }
+
+    if (file) {
+      requestBody.append("file", file);
+    }
 
     const response = await customFetch(URI.USER_ME, true, {
       method: "PATCH",

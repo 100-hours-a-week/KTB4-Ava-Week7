@@ -10,6 +10,9 @@ import {
   postPostLike,
 } from "../API.js";
 import { returnMessage } from "../constants.js";
+import { countFormatter } from "../utils/countFormatter.js";
+
+const defaultProfileImageUrl = "../../assets/images/defaultProfileImage.png";
 
 const params = new URLSearchParams(window.location.search);
 const postId = params.get("postId");
@@ -38,40 +41,52 @@ const commentWrapper = document.getElementById("comments-list");
 const deleteCommentId = { id: null };
 const editCommentId = { id: null };
 
+const updatePostLikeButtonState = (isLiked) => {
+  postLikeButton.classList.toggle("is-liked", isLiked);
+  postLikeButton.setAttribute("aria-pressed", String(isLiked));
+};
+
 const fetchPostDetail = async () => {
   const data = await getPostDetail(postId);
 
   if (data !== null) {
     const title = document.getElementById("post-title");
     const nickname = document.getElementById("author-nickname");
+    const authorAvatar = document.getElementById("author-avatar");
     const datetime = document.getElementById("datetime");
     const content = document.getElementById("post-content");
     const file = document.getElementById("post-image");
     const likeCount = document.getElementById("like-count");
     const viewCount = document.getElementById("view-count");
     const commentCount = document.getElementById("comment-count");
+    const commentCountTop = document.getElementById("comment-count-top");
+    const authorProfileImageUrl = data.userImageUrl || defaultProfileImageUrl;
 
-    // post의 header 영역
     const createdAt = data.createdAt.split("T");
     const newDatetime = createdAt[0] + " " + createdAt[1].slice(0, 8);
     title.textContent = data.title;
     nickname.textContent = data.nickname;
+    authorAvatar.src = authorProfileImageUrl;
     datetime.setAttribute("datetime", data.createdAt);
     datetime.textContent = newDatetime;
     postEditButton.href = `./edit.html?postId=${data.id}`;
 
-    // post의 content 영역 채우기
     content.textContent = data.content;
-    likeCount.textContent = data.likeCount;
-    viewCount.textContent = data.viewCount;
-    commentCount.textContent = data.commentCount;
+    likeCount.textContent = countFormatter(data.likeCount);
+    viewCount.textContent = countFormatter(data.viewCount);
+    commentCount.textContent = countFormatter(data.commentCount);
+    commentCountTop.textContent = countFormatter(data.commentCount);
+    updatePostLikeButtonState(false);
 
     if (data.isEdited) {
       const postEdited = document.getElementById("post-edited");
       postEdited.removeAttribute("hidden");
     }
 
-    if (data.imageUrl !== null) file.src = data.imageUrl;
+    if (data.userImageUrl != null) authorAvatar.src = data.userImageUrl;
+    else authorAvatar.src = defaultProfileImageUrl;
+
+    if (data.postImageUrl !== null) file.src = data.postImageUrl;
     else file.parentElement.style.display = "none";
   }
 };
@@ -100,7 +115,7 @@ const createCommentElement = (comment, isReply = false) => {
               </time>
               <div class="comment-actions">
                 ${
-                  !isReply || !isDeleted
+                  !isDeleted
                     ? `<button
                       class="small-outline-btn comment-reply"
                       type="button"
@@ -132,14 +147,14 @@ const createCommentElement = (comment, isReply = false) => {
                 placeholder="답글을 남겨주세요!"
                 maxlength="500"
               ></textarea>
-              <button class="reply-submit-btn" type="button"id="reply-write-button" 
+              <button class="reply-submit-btn" type="button" id="reply-write-button"
                 data-parent-comment-id="${comment.parentId ?? comment.id}" disabled>
                 답글 등록
               </button>
             </div>
           </div>`;
 
-  const replies = comment.comments;
+  const replies = Array.isArray(comment.comments) ? comment.comments : [];
 
   if (replies.length > 0) {
     const repliesContainer = document.createElement("div");
@@ -175,8 +190,15 @@ const confirmReportPost = async () => {
 
 // 게시글 좋아요
 const handleClickPostLikeButton = async () => {
+  const wasLiked = postLikeButton.classList.contains("is-liked");
+  const nextLiked = !wasLiked;
+
+  updatePostLikeButtonState(nextLiked);
   const data = await postPostLike(postId);
-  if (data) window.location.reload();
+
+  if (data === null) {
+    updatePostLikeButtonState(wasLiked);
+  }
 };
 
 // 댓글 작성
@@ -209,18 +231,20 @@ const handleClickCommentWriteButton = () => {
 };
 
 // 답글 버튼 클릭 핸들러 - 대댓글 입력 폼 visible
-const handleClickReplyButton = async () => {
+const handleClickReplyButton = (event) => {
   const commentId = event.target.dataset.commentId;
   const commentGroup =
     event.currentTarget.querySelectorAll(".reply-input-group");
   const comment = Array.from(commentGroup).find(
     (node) => node.dataset.parentCommentId === String(commentId),
   );
-  comment.removeAttribute("hidden");
+  if (comment) {
+    comment.removeAttribute("hidden");
+  }
 };
 
 // 답글 등록 버튼 클릭 핸들러
-const handleClickReplyWriteButton = async () => {
+const handleClickReplyWriteButton = async (event) => {
   const commentId = event.target.dataset.parentCommentId;
   const content = event.target.parentNode.querySelector("textarea").value;
   const data = await postComment(postId, content, commentId);
@@ -243,7 +267,7 @@ const handleInputCommentTextarea = () => {
 };
 
 // 답글 버튼 활성화 핸들러
-const handleInputReplyTextarea = () => {
+const handleInputReplyTextarea = (event) => {
   const replyWriteButton = event.target.parentNode.querySelector("button");
   if (event.target.value.trim().length > 0) {
     replyWriteButton.disabled = false;
@@ -261,7 +285,7 @@ postDeleteButton.addEventListener("click", () => {
   postDeleteModal.style.display = "flex";
 });
 
-postDeleteModalButtons.addEventListener("click", () => {
+postDeleteModalButtons.addEventListener("click", (event) => {
   if (event.target.id === "confirm") confirmDeletePost();
   else postDeleteModal.style.display = "none";
 });
@@ -276,7 +300,7 @@ commentDeleteModal.addEventListener("click", (event) => {
 postReportButton.addEventListener("click", () => {
   reportModal.style.display = "flex";
 });
-reportModalButtons.addEventListener("click", () => {
+reportModalButtons.addEventListener("click", (event) => {
   if (event.target.id === "report-cancel") reportModal.style.display = "none";
   else confirmReportPost();
 });
@@ -287,7 +311,7 @@ commentContainer.addEventListener("click", (event) => {
   event.preventDefault();
 
   if (event.target.id === "reply") {
-    handleClickReplyButton();
+    handleClickReplyButton(event);
   }
 
   // 댓글 수정
@@ -308,13 +332,13 @@ commentContainer.addEventListener("click", (event) => {
 
   // 답글 등록
   if (event.target.id === "reply-write-button") {
-    handleClickReplyWriteButton();
+    handleClickReplyWriteButton(event);
   }
 });
 
 // 답글 등록 버튼 활성화
 commentContainer.addEventListener("input", (event) => {
   if (event.target.id.includes("reply-input")) {
-    handleInputReplyTextarea();
+    handleInputReplyTextarea(event);
   }
 });
