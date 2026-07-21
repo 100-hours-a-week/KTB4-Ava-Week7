@@ -39,7 +39,6 @@
 .write-title-input:hover,
 .write-content-input:hover {
   border-color: var(--line);
-  background: var(--surface-soft);
 }
 
 .write-title-input:focus,
@@ -52,13 +51,13 @@
 .write-page .detail-title-row {
   align-items: center;
   gap: 12px;
-  margin: -2px -11px 9px;
+  margin-bottom: 9px;
 }
 
 .write-title-input {
   height: 36px;
   min-height: 36px;
-  padding: 0 10px;
+  padding: 0;
   font-size: 18px;
   font-weight: 800;
   line-height: 36px;
@@ -67,7 +66,7 @@
 .write-page .detail-header #post-title.write-title-input {
   height: 36px;
   min-height: 36px;
-  padding: 0 10px;
+  padding: 0;
   font-size: 18px;
   line-height: 36px;
 }
@@ -84,9 +83,12 @@
   width: auto;
   height: auto;
   min-height: 158px;
-  margin: 24px -11px 0;
+  margin-top: 24px;
   padding: 14px;
   overflow: visible;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
 }
 
 .post-image .write-current-image {
@@ -162,26 +164,35 @@
   flex: 1;
   flex-direction: column;
   min-height: 260px;
-  margin: 30px -11px 0;
+  margin-top: 30px;
 }
 
 .write-content-input {
   flex: 1 1 auto;
   height: auto;
   min-height: 0;
-  padding: 10px;
-  border-color: var(--line);
+  padding: 16px;
+  border: 1px solid var(--line);
   background: var(--surface);
   font-size: 17px;
   line-height: 1.95;
   resize: none;
 }
 
+.write-content-input:hover {
+  border-color: #c9d1dc;
+}
+
+.write-content-input:focus {
+  border-color: rgba(7, 190, 184, 0.52);
+  box-shadow: 0 0 0 4px rgba(7, 190, 184, 0.12);
+}
+
 .write-page .field-error {
   width: 100%;
   flex: 0 0 auto;
   display: block;
-  margin: 8px 10px 0;
+  margin-top: 8px;
   color: var(--helper);
   font-size: 12px;
 }

@@ -252,9 +252,10 @@ const handleClickReplyWriteButton = async (event) => {
 };
 
 // 댓글 삭제 버튼 클릭 핸들러
-const handleClickConfirmCommentDelete = () => {
-  // 삭제 성공했을 때만 reload
-  if (deleteComment(postId, deleteCommentId.id)) {
+const handleClickConfirmCommentDelete = async () => {
+  const isSuccess = await deleteComment(postId, deleteCommentId.id);
+
+  if (isSuccess) {
     window.location.reload();
   }
 };

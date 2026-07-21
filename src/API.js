@@ -153,6 +153,7 @@ export const patchPassword = async (oldPassword, newPassword) => {
 
 // 회원 탈퇴
 export const deleteUser = async (reason) => {
+  return true;
   try {
     const response = await customFetch(URI.USER_ME, true, {
       method: "DELETE",
@@ -161,6 +162,15 @@ export const deleteUser = async (reason) => {
       },
       body: JSON.stringify({ reason: reason }),
     });
+
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(
+        returnMessage[result?.message?.toUpperCase()] ?? result?.message,
+      );
+    }
+
     return true;
   } catch (error) {
     alert(error.message);
@@ -210,7 +220,11 @@ export const postPost = async (title, content, file, temporaryId) => {
     requestBody.append("title", title);
     requestBody.append("content", content);
     requestBody.append("file", file);
-    requestBody.append("temporaryPostId", temporaryId);
+
+    // temporaryId가 없으면 넣지 않도록
+    if (temporaryId !== null && temporaryId !== undefined) {
+      requestBody.append("temporaryPostId", temporaryId);
+    }
 
     const response = await customFetch(URI.POSTS, true, {
       method: "POST",
@@ -218,6 +232,13 @@ export const postPost = async (title, content, file, temporaryId) => {
     });
 
     const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        returnMessage[result.message?.toUpperCase()] ?? result.message,
+      );
+    }
+
     return result.data;
   } catch (error) {
     alert(error.message);

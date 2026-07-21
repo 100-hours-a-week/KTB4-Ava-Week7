@@ -1,3 +1,5 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
 :root {
   --light-sea-green: #07beb8ff;
   --strong-cyan: #3dccc7ff;
@@ -29,7 +31,7 @@
   --purple: var(--disabled);
   --purple-strong: var(--accent);
   color-scheme: light;
-  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Arial, "Noto Sans KR", sans-serif;
 }
 
 * {
@@ -43,9 +45,9 @@ body {
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #f8ffff 0%, var(--page-bg) 100%);
+  background: var(--page-bg);
   color: var(--text);
-  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Arial, "Noto Sans KR", sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -292,7 +294,7 @@ textarea:focus-visible {
   min-height: 40px;
   border: 0;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--light-sea-green), var(--strong-cyan));
+  background: var(--accent);
   color: var(--white);
   font-size: 14px;
   font-weight: 800;
@@ -308,7 +310,7 @@ textarea:focus-visible {
 .content-write-btn:hover,
 .content-write-btn:focus-visible,
 .comment-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--strong-cyan), var(--pearl-aqua));
+  background: var(--accent-strong);
   box-shadow: 0 14px 24px rgba(7, 190, 184, 0.28);
   transform: translateY(-1px);
 }
@@ -506,12 +508,12 @@ body:has(.modal[style*="display: flex"]) .page-shell {
 }
 
 .modal-btn.cancel {
-  background: #29313d;
-  color: var(--white);
+  background: var(--muted);
+  color: var(--text);
 }
 
 .modal-btn.confirm {
-  background: linear-gradient(135deg, var(--light-sea-green), var(--strong-cyan));
+  background: var(--accent);
   color: var(--white);
 }
 

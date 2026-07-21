@@ -90,7 +90,8 @@ const handleClickEditButton = async (event) => {
 };
 
 const handleClickDeleteAccountButton = async () => {
-  const isSuccess = await deleteUser();
+  const reason = deleteReasonInput.value.trim();
+  const isSuccess = await deleteUser(reason);
   if (isSuccess) {
     alert(returnMessage.USER_DELETE_SUCCESS);
     window.location.href = "../login/login.html";
