@@ -76,6 +76,10 @@
   padding-top: 0;
 }
 
+.write-page .detail-divider {
+  margin-top: 9px;
+}
+
 .write-image-field {
   position: relative;
   flex-direction: column;

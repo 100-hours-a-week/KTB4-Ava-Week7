@@ -153,8 +153,11 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 102px;
+  width: fit-content;
+  min-width: 102px;
+  max-width: calc(100vw - 32px);
   height: 46px;
+  padding: 0 18px;
   border-radius: 8px;
   background: var(--accent);
   color: var(--white);
