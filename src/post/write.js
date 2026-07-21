@@ -50,22 +50,31 @@ const getTemporaryPostImageUrl = (post) => {
 
 const getTemporaryPostInfo = async () => {
   const data = await getTemporaryPost();
-  if (data !== null) {
-    const postImageUrl = getTemporaryPostImageUrl(data);
-
-    temporary.id = data?.id;
-    titleInput.value = data.title;
-    contentInput.value = data.content;
-    fileName.textContent =
-      getFileNameFromUrl(postImageUrl) || "선택된 이미지 없음";
-
-    if (postImageUrl) {
-      currentImage.src = postImageUrl;
-      currentImage.hidden = false;
-    }
-
-    validateWriteForm();
+  if (data === undefined) {
+    return;
   }
+
+  // 임시 글이 없으면 화면 진입 시 빈 글을 생성
+  if (data === null) {
+    const createdPost = await postTemporaryPost("", "", null);
+    temporary.id = createdPost?.id ?? createdPost?.temporaryPostId ?? null;
+    return;
+  }
+
+  const postImageUrl = getTemporaryPostImageUrl(data);
+
+  temporary.id = data?.id ?? data?.temporaryPostId ?? null;
+  titleInput.value = data.title || "";
+  contentInput.value = data.content || "";
+  fileName.textContent =
+    getFileNameFromUrl(postImageUrl) || "선택된 이미지 없음";
+
+  if (postImageUrl) {
+    currentImage.src = postImageUrl;
+    currentImage.hidden = false;
+  }
+
+  validateWriteForm();
 };
 
 // 제목 검증
@@ -80,7 +89,7 @@ const writeTemporaryPost = async () => {
   const content = contentInput.value;
   const file = fileInput.files[0] || null;
   const data = await postTemporaryPost(title, content, file);
-  if (data) temporary.id = data.id;
+  if (data) temporary.id = data.id ?? data.temporaryPostId ?? null;
 };
 
 // 게시글 임시저장 수정

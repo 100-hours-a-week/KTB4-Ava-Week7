@@ -2,7 +2,6 @@ import { postRegister } from "../API.js";
 import { returnMessage } from "../constants.js";
 
 const fileInput = document.getElementById("profile-image");
-const fileError = document.getElementById("profile-error");
 const emailInput = document.getElementById("email");
 const emailError = document.getElementById("email-error");
 const passwordInput = document.getElementById("password");
@@ -109,7 +108,6 @@ const handleFileInputChange = () => {
     const imageUrl = URL.createObjectURL(file);
     preview.removeAttribute("hidden");
     preview.src = imageUrl;
-    fileError.textContent = "";
   } else {
     preview.setAttribute("hidden", "");
     fileInput.value = "";
@@ -135,7 +133,6 @@ const handleClickRegisterButton = async () => {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  fileError.textContent = returnMessage.SIGNUP_PROFILE_IMAGE_REQUIRED;
   emailError.textContent = returnMessage.EMAIL_REQUIRED;
   passwordError.textContent = returnMessage.PASSWORD_REQUIRED;
   passwordConfirmError.textContent = returnMessage.PASSWORD_CONFIRM_REQUIRED;

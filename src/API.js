@@ -219,7 +219,9 @@ export const postPost = async (title, content, file, temporaryId) => {
 
     requestBody.append("title", title);
     requestBody.append("content", content);
-    requestBody.append("file", file);
+    if (file) {
+      requestBody.append("file", file);
+    }
 
     // temporaryId가 없으면 넣지 않도록
     if (temporaryId !== null && temporaryId !== undefined) {
@@ -307,7 +309,8 @@ export const getTemporaryPost = async () => {
     return result.data;
   } catch (error) {
     alert(error.message);
-    return null;
+    // 정상적인 data:null과 요청 실패를 호출부에서 구분한다.
+    return undefined;
   }
 };
 
@@ -318,7 +321,9 @@ export const postTemporaryPost = async (title, content, file) => {
 
     requestBody.append("title", title);
     requestBody.append("content", content);
-    requestBody.append("file", file);
+    if (file) {
+      requestBody.append("file", file);
+    }
     const response = await customFetch(URI.TEMPORARY_POSTS, true, {
       method: "POST",
       body: requestBody,
@@ -338,7 +343,9 @@ export const patchTemporaryPost = async (title, content, file, temporaryId) => {
 
     requestBody.append("title", title);
     requestBody.append("content", content);
-    requestBody.append("file", file);
+    if (file) {
+      requestBody.append("file", file);
+    }
 
     const uri = URI.TEMPORARY_POST_DETAIL.replace("{temporaryId}", temporaryId);
     const response = await customFetch(uri, true, {

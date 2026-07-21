@@ -9,7 +9,7 @@ import {
   postPostReport,
   postPostLike,
 } from "../API.js";
-import { returnMessage } from "../constants.js";
+import { reportReason, returnMessage } from "../constants.js";
 import { countFormatter } from "../utils/countFormatter.js";
 
 const defaultProfileImageUrl = "../../assets/images/defaultProfileImage.png";
@@ -23,6 +23,7 @@ const commentContainer = document.getElementById("comments-list");
 const postReportButton = document.getElementById("report");
 const reportModal = document.getElementById("report-modal");
 const reportModalButtons = document.getElementById("report-modal-button");
+const reportReasonField = document.getElementById("report-reason-field");
 
 const postLikeButton = document.getElementById("post-like");
 
@@ -44,6 +45,23 @@ const editCommentId = { id: null };
 const updatePostLikeButtonState = (isLiked) => {
   postLikeButton.classList.toggle("is-liked", isLiked);
   postLikeButton.setAttribute("aria-pressed", String(isLiked));
+};
+
+const renderReportReasonOptions = () => {
+  Object.entries(reportReason).forEach(([value, labelText]) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    const text = document.createElement("span");
+
+    label.className = "report-reason-option";
+    input.type = "radio";
+    input.name = "post-report-reason";
+    input.value = value;
+    text.textContent = labelText;
+
+    label.append(input, text);
+    reportReasonField.appendChild(label);
+  });
 };
 
 const fetchPostDetail = async () => {
@@ -277,6 +295,7 @@ const handleInputReplyTextarea = (event) => {
 
 // 초기값 세팅
 document.addEventListener("DOMContentLoaded", () => {
+  renderReportReasonOptions();
   fetchPostDetail();
   fetchComments();
   handleInputCommentTextarea();

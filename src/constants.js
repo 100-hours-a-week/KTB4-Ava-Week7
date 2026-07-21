@@ -1,4 +1,4 @@
-export const returnMessage = {
+export const returnMessage = Object.freeze({
   SUCCESS: "",
 
   // 공통
@@ -68,6 +68,17 @@ export const returnMessage = {
 
   // 회원
   USER_DELETE_SUCCESS: "회원 탈퇴되었습니다.",
-};
+});
 
-Object.freeze(returnMessage);
+export const reportReason = Object.freeze({
+  SPAM: "스팸",
+  DUPLICATE_CONTENT: "중복 콘텐츠",
+  ABUSE: "욕설 및 비방",
+  SEXUAL_CONTENT: "성적 콘텐츠",
+  VIOLENT_CONTENT: "폭력적 콘텐츠",
+  ILLEGAL_CONTENT: "불법 콘텐츠",
+  PERSONAL_INFO_EXPOSURE: "개인정보 노출",
+  COPYRIGHT_INFRINGEMENT: "저작권 침해",
+  OFF_TOPIC: "주제와 무관한 콘텐츠",
+  OTHER: "기타",
+});
